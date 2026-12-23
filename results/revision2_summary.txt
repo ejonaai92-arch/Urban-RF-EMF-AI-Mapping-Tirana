@@ -1,0 +1,116 @@
+Location groups: 153 at 3 m tolerance, 93 at 10 m (complete linkage within square); 10-m groups visited on >1 day: 38 (109 records); records per 10-m group: median 1, max 6
+
+Sampling density per 500 m x 500 m UTM 34N cell (origin at multiples of 500 m):
+Square             cell  Records  Unique_loc_3m  Location_groups_10m  Measurement_days  Campaigns  Records_per_km2  Unique_loc_3m_per_km2
+    KT E399500_N4576000       61             55                   39                 4          1            244.0                  220.0
+    KT E399500_N4576500        3              3                    3                 2          1             12.0                   12.0
+    KT E400000_N4576000       17             17                   12                 4          1             68.0                   68.0
+    KT E400000_N4576500        5              5                    4                 3          1             20.0                   20.0
+   MKA E399500_N4575500       85             73                   36                 4          1            340.0                  292.0
+        Records  Unique_loc_3m  Groups10  Days  Cells
+Square                                               
+KT           86             80        57     4      4
+MKA          85             73        36     4      1
+
+Predictor-target relationship
+  bins: 141 inside the seven band windows, 84 Wi-Fi (2.4/5 GHz), 306 other; total 531
+  share of E_total^2 inside the seven bands: median 0.487 (range 0.178-0.875)
+  share in Wi-Fi bins: median 0.247; other bins: median 0.269
+  noise floor summed over all 531 bins: 4.91 (V/m)^2 = 2.22 V/m; noise share of E_total^2 median 0.304
+  noise floor summed over non-band bins: 3.96 (V/m)^2; share of out-of-band power that is noise floor: median 0.475
+  out-of-band remainder E_rest = sqrt(E_total^2 - RSS7^2): mean 2.85 V/m, SD 0.13, CV 0.04; RSS7: mean 2.94, SD 0.95, CV 0.32
+  Pearson r(RSS7, E_total) = 0.991; r(E_rest, E_total) = 0.135; r(E_corr, E_total) = 1.000
+  variance decomposition of E_total^2: var(RSS7^2)/var = 0.987, var(E_rest^2)/var = 0.012, 2cov/var = 0.001
+
+Validation protocols (pooled out-of-fold metrics, mean over repeats):
+ Target                                 Protocol                     Model  Repeats     R2  R2_sd   MAE  RMSE   Bias
+E_total                           Random 10-fold        RF (11 predictors)        5  0.826  0.006 0.174 0.296 -0.023
+E_total                           Random 10-fold       MLR (11 predictors)        5  0.953  0.002 0.105 0.154 -0.005
+E_total                           Random 10-fold       RF spatial-only (4)        5  0.279  0.018 0.451 0.604  0.010
+E_total                           Random 10-fold RSS7 linear rescaling (1)        5  0.981  0.000 0.076 0.099 -0.000
+ E_corr                           Random 10-fold        RF (11 predictors)        5  0.837  0.006 0.137 0.228 -0.018
+ E_corr                           Random 10-fold       MLR (11 predictors)        5  0.961  0.002 0.078 0.111 -0.003
+ E_rest                           Random 10-fold        RF (11 predictors)        5  0.080  0.013 0.093 0.122  0.002
+ E_rest                           Random 10-fold       MLR (11 predictors)        5  0.078  0.018 0.096 0.122  0.001
+E_total   Grouped 10-fold (10-m location groups)        RF (11 predictors)        5  0.822  0.011 0.179 0.300 -0.023
+E_total   Grouped 10-fold (10-m location groups)       MLR (11 predictors)        5  0.952  0.001 0.106 0.156 -0.005
+E_total   Grouped 10-fold (10-m location groups)       RF spatial-only (4)        5  0.271  0.022 0.451 0.607  0.019
+E_total   Grouped 10-fold (10-m location groups) RSS7 linear rescaling (1)        5  0.980  0.000 0.076 0.100 -0.001
+E_total  Spatially blocked 10-fold (50 m blocks)        RF (11 predictors)        5  0.814  0.010 0.179 0.307 -0.033
+E_total  Spatially blocked 10-fold (50 m blocks)       MLR (11 predictors)        5  0.951  0.004 0.106 0.157 -0.014
+E_total  Spatially blocked 10-fold (50 m blocks)       RF spatial-only (4)        5  0.176  0.087 0.502 0.645  0.029
+E_total  Spatially blocked 10-fold (50 m blocks) RSS7 linear rescaling (1)        5  0.979  0.001 0.078 0.103 -0.004
+ E_corr  Spatially blocked 10-fold (50 m blocks)        RF (11 predictors)        5  0.825  0.011 0.141 0.237 -0.025
+ E_corr  Spatially blocked 10-fold (50 m blocks)       MLR (11 predictors)        5  0.959  0.004 0.079 0.114 -0.010
+ E_rest  Spatially blocked 10-fold (50 m blocks)        RF (11 predictors)        5  0.089  0.024 0.093 0.121 -0.002
+ E_rest  Spatially blocked 10-fold (50 m blocks)       MLR (11 predictors)        5  0.053  0.017 0.098 0.123 -0.000
+E_total Spatially blocked 10-fold (100 m blocks)        RF (11 predictors)        5  0.764  0.024 0.200 0.345 -0.046
+E_total Spatially blocked 10-fold (100 m blocks)       MLR (11 predictors)        5  0.932  0.004 0.118 0.185 -0.027
+E_total Spatially blocked 10-fold (100 m blocks)       RF spatial-only (4)        5 -0.024  0.117 0.558 0.718  0.076
+E_total Spatially blocked 10-fold (100 m blocks) RSS7 linear rescaling (1)        5  0.979  0.000 0.079 0.104 -0.007
+E_total                        Leave-one-day-out        RF (11 predictors)        1  0.829  0.000 0.174 0.294 -0.015
+E_total                        Leave-one-day-out       MLR (11 predictors)        1  0.950  0.000 0.114 0.159  0.002
+E_total                        Leave-one-day-out       RF spatial-only (4)        1  0.290  0.000 0.470 0.599  0.016
+E_total                        Leave-one-day-out RSS7 linear rescaling (1)        1  0.980  0.000 0.077 0.100  0.001
+E_total                       Leave-one-area-out        RF (11 predictors)        1  0.753  0.000 0.208 0.353 -0.047
+E_total                       Leave-one-area-out       MLR (11 predictors)        1 -0.069  0.000 0.559 0.735 -0.525
+E_total                       Leave-one-area-out       RF spatial-only (4)        1 -0.237  0.000 0.650 0.791  0.352
+E_total                       Leave-one-area-out RSS7 linear rescaling (1)        1  0.974  0.000 0.090 0.115 -0.002
+ E_corr                       Leave-one-area-out        RF (11 predictors)        1  0.763  0.000 0.165 0.276 -0.038
+ E_corr                       Leave-one-area-out       MLR (11 predictors)        1  0.318  0.000 0.358 0.467 -0.333
+ E_rest                       Leave-one-area-out        RF (11 predictors)        1 -0.148  0.000 0.107 0.136 -0.013
+ E_rest                       Leave-one-area-out       MLR (11 predictors)        1 -1.214  0.000 0.158 0.189 -0.136
+
+Leave-one-area-out, by test area:
+ Target                     Model Test_area Train_area     R2   MAE  RMSE   Bias
+E_total        RF (11 predictors)       MKA         KT  0.720 0.227 0.406 -0.018
+E_total        RF (11 predictors)        KT        MKA  0.788 0.189 0.292 -0.076
+E_total       MLR (11 predictors)       MKA         KT  0.920 0.124 0.216 -0.057
+E_total       MLR (11 predictors)        KT        MKA -1.551 0.988 1.014 -0.988
+E_total       RF spatial-only (4)       MKA         KT -0.483 0.812 0.933  0.552
+E_total       RF spatial-only (4)        KT        MKA  0.048 0.489 0.620  0.154
+E_total RSS7 linear rescaling (1)       MKA         KT  0.973 0.099 0.126 -0.071
+E_total RSS7 linear rescaling (1)        KT        MKA  0.974 0.081 0.102  0.067
+ E_corr        RF (11 predictors)       MKA         KT  0.733 0.180 0.315 -0.013
+ E_corr        RF (11 predictors)        KT        MKA  0.791 0.150 0.230 -0.062
+ E_corr       MLR (11 predictors)       MKA         KT  0.931 0.093 0.160 -0.043
+ E_corr       MLR (11 predictors)        KT        MKA -0.610 0.620 0.639 -0.620
+ E_rest        RF (11 predictors)       MKA         KT -0.197 0.115 0.136 -0.070
+ E_rest        RF (11 predictors)        KT        MKA -0.193 0.100 0.136  0.044
+ E_rest       MLR (11 predictors)       MKA         KT -0.854 0.146 0.169 -0.121
+ E_rest       MLR (11 predictors)        KT        MKA -1.746 0.170 0.206 -0.150
+  Spatially blocked 10-fold (50 m blocks): 34 non-empty blocks (zero offset)
+  Spatially blocked 10-fold (100 m blocks): 15 non-empty blocks (zero offset)
+
+Hotspot agreement vs threshold:
+                                Predictor  Percentile Area  n_hot  TP  FP  FN  Jaccard  Jaccard_chance
+      RF, random 10-fold OOF (as Table 4)          80   KT     18  16   2   2    0.800           0.117
+      RF, random 10-fold OOF (as Table 4)          80  MKA     17  14   3   3    0.700           0.111
+      RF, random 10-fold OOF (as Table 4)          85   KT     13   9   4   4    0.529           0.082
+      RF, random 10-fold OOF (as Table 4)          85  MKA     13  11   2   2    0.733           0.083
+      RF, random 10-fold OOF (as Table 4)          90   KT      9   5   4   4    0.385           0.055
+      RF, random 10-fold OOF (as Table 4)          90  MKA      9   7   2   2    0.636           0.056
+           RF, spatially blocked 50 m OOF          80   KT     18  16   2   2    0.800           0.117
+           RF, spatially blocked 50 m OOF          80  MKA     17  13   4   4    0.619           0.111
+           RF, spatially blocked 50 m OOF          85   KT     13  10   3   3    0.625           0.082
+           RF, spatially blocked 50 m OOF          85  MKA     13  11   2   2    0.733           0.083
+           RF, spatially blocked 50 m OOF          90   KT      9   6   3   3    0.500           0.055
+           RF, spatially blocked 50 m OOF          90  MKA      9   9   0   0    1.000           0.056
+                     RF, grouped 10-m OOF          80   KT     18  16   2   2    0.800           0.117
+                     RF, grouped 10-m OOF          80  MKA     17  14   3   3    0.700           0.111
+                     RF, grouped 10-m OOF          85   KT     13  10   3   3    0.625           0.082
+                     RF, grouped 10-m OOF          85  MKA     13  11   2   2    0.733           0.083
+                     RF, grouped 10-m OOF          90   KT      9   7   2   2    0.636           0.055
+                     RF, grouped 10-m OOF          90  MKA      9   8   1   1    0.800           0.056
+          MLR, spatially blocked 50 m OOF          80   KT     18  15   3   3    0.714           0.117
+          MLR, spatially blocked 50 m OOF          80  MKA     17  16   1   1    0.889           0.111
+          MLR, spatially blocked 50 m OOF          85   KT     13  12   1   1    0.857           0.082
+          MLR, spatially blocked 50 m OOF          85  MKA     13  11   2   2    0.733           0.083
+          MLR, spatially blocked 50 m OOF          90   KT      9   8   1   1    0.800           0.055
+          MLR, spatially blocked 50 m OOF          90  MKA      9   9   0   0    1.000           0.056
+Ordinary kriging LOOCV (coordinates only)          80   KT     18   9   9   9    0.333           0.117
+Ordinary kriging LOOCV (coordinates only)          80  MKA     17   6  11  11    0.214           0.111
+Ordinary kriging LOOCV (coordinates only)          85   KT     13   4   9   9    0.182           0.082
+Ordinary kriging LOOCV (coordinates only)          85  MKA     13   4   9   9    0.182           0.083
+Ordinary kriging LOOCV (coordinates only)          90   KT      9   1   8   8    0.059           0.055
+Ordinary kriging LOOCV (coordinates only)          90  MKA      9   1   8   8    0.059           0.056

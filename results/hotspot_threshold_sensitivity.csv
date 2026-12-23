@@ -1,0 +1,31 @@
+Predictor,Percentile,Area,n_hot,TP,FP,FN,Jaccard,Jaccard_chance
+"RF, random 10-fold OOF (as Table 4)",80,KT,18,16,2,2,0.800,0.117
+"RF, random 10-fold OOF (as Table 4)",80,MKA,17,14,3,3,0.700,0.111
+"RF, random 10-fold OOF (as Table 4)",85,KT,13,9,4,4,0.529,0.082
+"RF, random 10-fold OOF (as Table 4)",85,MKA,13,11,2,2,0.733,0.083
+"RF, random 10-fold OOF (as Table 4)",90,KT,9,5,4,4,0.385,0.055
+"RF, random 10-fold OOF (as Table 4)",90,MKA,9,7,2,2,0.636,0.056
+"RF, spatially blocked 50 m OOF",80,KT,18,16,2,2,0.800,0.117
+"RF, spatially blocked 50 m OOF",80,MKA,17,13,4,4,0.619,0.111
+"RF, spatially blocked 50 m OOF",85,KT,13,10,3,3,0.625,0.082
+"RF, spatially blocked 50 m OOF",85,MKA,13,11,2,2,0.733,0.083
+"RF, spatially blocked 50 m OOF",90,KT,9,6,3,3,0.500,0.055
+"RF, spatially blocked 50 m OOF",90,MKA,9,9,0,0,1.000,0.056
+"RF, grouped 10-m OOF",80,KT,18,16,2,2,0.800,0.117
+"RF, grouped 10-m OOF",80,MKA,17,14,3,3,0.700,0.111
+"RF, grouped 10-m OOF",85,KT,13,10,3,3,0.625,0.082
+"RF, grouped 10-m OOF",85,MKA,13,11,2,2,0.733,0.083
+"RF, grouped 10-m OOF",90,KT,9,7,2,2,0.636,0.055
+"RF, grouped 10-m OOF",90,MKA,9,8,1,1,0.800,0.056
+"MLR, spatially blocked 50 m OOF",80,KT,18,15,3,3,0.714,0.117
+"MLR, spatially blocked 50 m OOF",80,MKA,17,16,1,1,0.889,0.111
+"MLR, spatially blocked 50 m OOF",85,KT,13,12,1,1,0.857,0.082
+"MLR, spatially blocked 50 m OOF",85,MKA,13,11,2,2,0.733,0.083
+"MLR, spatially blocked 50 m OOF",90,KT,9,8,1,1,0.800,0.055
+"MLR, spatially blocked 50 m OOF",90,MKA,9,9,0,0,1.000,0.056
+Ordinary kriging LOOCV (coordinates only),80,KT,18,9,9,9,0.333,0.117
+Ordinary kriging LOOCV (coordinates only),80,MKA,17,6,11,11,0.214,0.111
+Ordinary kriging LOOCV (coordinates only),85,KT,13,4,9,9,0.182,0.082
+Ordinary kriging LOOCV (coordinates only),85,MKA,13,4,9,9,0.182,0.083
+Ordinary kriging LOOCV (coordinates only),90,KT,9,1,8,8,0.059,0.055
+Ordinary kriging LOOCV (coordinates only),90,MKA,9,1,8,8,0.059,0.056

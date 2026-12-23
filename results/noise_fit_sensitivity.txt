@@ -1,0 +1,11 @@
+Noise-fit range sensitivity of E_corr (Section 2.2)
+               Noise_fit_ranges  Fit_bins  Noise_700MHz_Vm  Noise_6GHz_Vm  E_corr_mean  E_corr_mean_MKA  E_corr_mean_KT  Diff_mean_vs_ref  Diff_mean_pct  Max_abs_diff_point  r_with_E_total
+5.90-6.00 GHz (as in script 11)       237           0.0456         0.1274       2.5527           2.4641          2.6402            0.0000         0.0000              0.0000          0.9995
+                  5.90-5.94 GHz       231           0.0493         0.1185       2.5784           2.4909          2.6648            0.0257         1.0061              0.0385          0.9996
+          highest range omitted       226           0.0528         0.1112       2.5994           2.5128          2.6849            0.0467         1.8282              0.0695          0.9997
+
+r(E_corr, E_total) with E_corr from point_spectral_summary.csv: 0.9995
+
+Density per surveyed area (convex hull of the points):
+  MKA: hull 0.76 ha; 85 records = 111.8 records/ha; 73 unique locations (3 m) = 96.0 unique locations/ha
+  KT: hull 6.68 ha; 86 records = 12.9 records/ha; 80 unique locations (3 m) = 12.0 unique locations/ha

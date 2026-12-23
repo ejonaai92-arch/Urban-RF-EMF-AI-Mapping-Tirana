@@ -1,0 +1,5 @@
+Predictors,Model,R2,MAE,RMSE,Bias
+7 bands,MLR,0.922,0.128,0.198,-0.075
+7 bands,RF,0.759,0.198,0.349,-0.068
+7 bands + distance,MLR,0.923,0.127,0.197,-0.077
+7 bands + distance,RF,0.752,0.209,0.354,-0.051

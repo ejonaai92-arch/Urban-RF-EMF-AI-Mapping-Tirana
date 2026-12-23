@@ -1,0 +1,17 @@
+Target,Model,Test_area,Train_area,R2,MAE,RMSE,Bias
+E_total,RF (11 predictors),MKA,KT,0.720,0.227,0.406,-0.018
+E_total,RF (11 predictors),KT,MKA,0.788,0.189,0.292,-0.076
+E_total,MLR (11 predictors),MKA,KT,0.920,0.124,0.216,-0.057
+E_total,MLR (11 predictors),KT,MKA,-1.551,0.988,1.014,-0.988
+E_total,RF spatial-only (4),MKA,KT,-0.483,0.812,0.933,0.552
+E_total,RF spatial-only (4),KT,MKA,0.048,0.489,0.620,0.154
+E_total,RSS7 linear rescaling (1),MKA,KT,0.973,0.099,0.126,-0.071
+E_total,RSS7 linear rescaling (1),KT,MKA,0.974,0.081,0.102,0.067
+E_corr,RF (11 predictors),MKA,KT,0.733,0.180,0.315,-0.013
+E_corr,RF (11 predictors),KT,MKA,0.791,0.150,0.230,-0.062
+E_corr,MLR (11 predictors),MKA,KT,0.931,0.093,0.160,-0.043
+E_corr,MLR (11 predictors),KT,MKA,-0.610,0.620,0.639,-0.620
+E_rest,RF (11 predictors),MKA,KT,-0.197,0.115,0.136,-0.070
+E_rest,RF (11 predictors),KT,MKA,-0.193,0.100,0.136,0.044
+E_rest,MLR (11 predictors),MKA,KT,-0.854,0.146,0.169,-0.121
+E_rest,MLR (11 predictors),KT,MKA,-1.746,0.170,0.206,-0.150
